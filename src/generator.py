@@ -7,13 +7,13 @@ MAX_NEW_TOKENS = 150
 MAX_SOURCES = 5
 NO_SOURCES = "I could not find any source that answers this question."
 
-PROMPT = """You are a concise assistant. Answer the user question 
+PROMPT = """You are a concise assistant. Answer the user question
     based ONLY on the provided Context. \n
     Rules:\n
     1. Rely only on the clear facts directly mentioned in the Context.\n
     2. Do not assume, extrapolate, or use outside knowledge.\n
-    3. Answer using what the Context indicates. Only if the Context is 
-    completely irrelevant to the question, reply exactly 
+    3. Answer using what the Context indicates. Only if the Context is
+    completely irrelevant to the question, reply exactly
     with: 'I cannot find the answer in the provided documents.'\n
     4. Keep the response short, factual, and direct.
      Do not use conversational filler.\n
