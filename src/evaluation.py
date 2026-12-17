@@ -118,6 +118,6 @@ def recall_at_k(student: StudentSearchResults,
         gold_sources = gold_by_id.get(result.question_id)
         if gold_sources is None:
             continue
-        total += recall_for_question(result, gold_sources, student.k)
+        total += recall_for_question(result, gold_sources, 5)
 
     return total / len(dataset.rag_questions)

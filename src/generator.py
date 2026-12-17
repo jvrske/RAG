@@ -4,11 +4,20 @@ from src.models import MinimalSource
 
 MODEL_NAME = "Qwen/Qwen3-0.6B"
 MAX_NEW_TOKENS = 150
+MAX_SOURCES = 5
 NO_SOURCES = "I could not find any source that answers this question."
 
-PROMPT = """Answer the question using only the sources below.
-Cite the sources you used by their number, like [1] or [2].
-If the sources do not contain the answer, say so.
+PROMPT = """You are a concise assistant. Answer the user question 
+    based ONLY on the provided Context. \n
+    Rules:\n
+    1. Rely only on the clear facts directly mentioned in the Context.\n
+    2. Do not assume, extrapolate, or use outside knowledge.\n
+    3. Answer using what the Context indicates. Only if the Context is 
+    completely irrelevant to the question, reply exactly 
+    with: 'I cannot find the answer in the provided documents.'\n
+    4. Keep the response short, factual, and direct.
+     Do not use conversational filler.\n
+
 
 {sources}
 
@@ -93,8 +102,8 @@ def generate(question: str, sources: list[MinimalSource]) -> str:
         return NO_SOURCES
 
     tokenizer, model = _load()
+    sources = sources[:MAX_SOURCES]
     prompt = build_prompt(question, sources)
-
     chat = tokenizer.apply_chat_template(
         [{"role": "user", "content": prompt}],
         tokenize=False,
